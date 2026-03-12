@@ -1,0 +1,16 @@
+\section{Question 3}
+\subsection{a}
+$f(y)\ge f(x^*) + \langle 0, y-x^*\rangle \forall y\in \mathbb{R}^d$, by the definition of subgradients. Thus, $x^*$ is a minimizer of f().
+\subsection{b}
+If $\lvert\lvert g\lvert\lvert_2\le L$, for all subgradients, we can then use the Cauchy-Schwartz inequality along with $f(x)-f(y) \le \langle g, x-y\rangle$, to say $\lvert f(x)-f(y)\lvert \le \lvert\lvert g\lvert\lvert_2 \lvert\lvert x-y\lvert\lvert_2 \le L \lvert\lvert x-y\lvert\lvert_2$\\
+If f is L-Lipschitz, consider $f(x+g)-f(x)$, where g is some subgradient at x. $L\lvert\lvert (x+g) - x\lvert\lvert_2 \ge \lvert f(x+g)-f(x) \lvert \ge f(x+g)-f(x) \ge \langle g, (x+g)-x\rangle$\\
+Thus, 
+\begin{align*}
+    L\lvert\lvert (x+g) - x\lvert\lvert_2&\ge \lvert f(x+g)-f(x) \lvert\\
+    &\ge f(x+g)-f(x)\\
+    &\ge \langle g, (x+g)-x\rangle\\
+    &= \langle g, g\rangle\\
+    &= \lvert\lvert g\lvert\lvert_2^2
+\end{align*}
+$L\ge \lvert\lvert g\lvert\lvert_2$ for every arbitrary subgradient g.\\
+Thus, both directions of the claim have been proven.

@@ -1,0 +1,119 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.2 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global}
+    \entry{balakrishnan2023lec4}{report}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=7acb8af00925018a567d4777914bbf4b}{%
+           family={Balakrishnan},
+           familyi={B\bibinitperiod},
+           given={Siva},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {Carnegie Mellon University, Department of Statistics}%
+      }
+      \strng{namehash}{7acb8af00925018a567d4777914bbf4b}
+      \strng{fullhash}{7acb8af00925018a567d4777914bbf4b}
+      \strng{bibnamehash}{7acb8af00925018a567d4777914bbf4b}
+      \strng{authorbibnamehash}{7acb8af00925018a567d4777914bbf4b}
+      \strng{authornamehash}{7acb8af00925018a567d4777914bbf4b}
+      \strng{authorfullhash}{7acb8af00925018a567d4777914bbf4b}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{month}{1}
+      \field{number}{Lecture 4}
+      \field{title}{Lecture 4: Gradient Descent in the Smooth and Strongly Convex Case}
+      \field{type}{Lecture notes, CMU Stat 10-725: Convex Optimization}
+      \field{year}{2023}
+      \verb{urlraw}
+      \verb https://www.stat.cmu.edu/~siva/teaching/725/lec4.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.stat.cmu.edu/~siva/teaching/725/lec4.pdf
+      \endverb
+    \endentry
+    \entry{bubeck2014convex}{article}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=3d51ee91b7d20d2f26b221a8a3b8b72c}{%
+           family={Bubeck},
+           familyi={B\bibinitperiod},
+           given={Sébastien},
+           giveni={S\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{3d51ee91b7d20d2f26b221a8a3b8b72c}
+      \strng{fullhash}{3d51ee91b7d20d2f26b221a8a3b8b72c}
+      \strng{bibnamehash}{3d51ee91b7d20d2f26b221a8a3b8b72c}
+      \strng{authorbibnamehash}{3d51ee91b7d20d2f26b221a8a3b8b72c}
+      \strng{authornamehash}{3d51ee91b7d20d2f26b221a8a3b8b72c}
+      \strng{authorfullhash}{3d51ee91b7d20d2f26b221a8a3b8b72c}
+      \field{sortinit}{B}
+      \field{sortinithash}{d7095fff47cda75ca2589920aae98399}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{arXiv preprint arXiv:1405.4980}
+      \field{note}{Revised Nov.\ 16, 2015}
+      \field{title}{Convex Optimization: Algorithms and Complexity}
+      \field{year}{2014}
+      \verb{doi}
+      \verb 10.1561/2200000050
+      \endverb
+      \verb{urlraw}
+      \verb https://arxiv.org/abs/1405.4980
+      \endverb
+      \verb{url}
+      \verb https://arxiv.org/abs/1405.4980
+      \endverb
+    \endentry
+    \entry{baillonhaddad2025}{misc}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=e133222e062a491bc7c1ad12e8b2aedd}{%
+           family={{Typal Academy}},
+           familyi={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{e133222e062a491bc7c1ad12e8b2aedd}
+      \strng{fullhash}{e133222e062a491bc7c1ad12e8b2aedd}
+      \strng{bibnamehash}{e133222e062a491bc7c1ad12e8b2aedd}
+      \strng{authorbibnamehash}{e133222e062a491bc7c1ad12e8b2aedd}
+      \strng{authornamehash}{e133222e062a491bc7c1ad12e8b2aedd}
+      \strng{authorfullhash}{e133222e062a491bc7c1ad12e8b2aedd}
+      \field{sortinit}{T}
+      \field{sortinithash}{9af77f0292593c26bde9a56e688eaee9}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://www.typal.academy/optimization/2025-05-20-baillon-haddad.pdf}}
+      \field{month}{5}
+      \field{title}{Baillon--Haddad Theorem}
+      \field{year}{2025}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

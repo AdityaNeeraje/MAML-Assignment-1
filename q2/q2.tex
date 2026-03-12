@@ -1,0 +1,12 @@
+\section{Question 2}
+\subsection{a}
+Suppose, without loss of generality, that $\text{dist}(x, \Omega) > \text{dist}(y, \Omega)$. Then, by the fact that $\lvert \lvert x - w\lvert\lvert \le \lvert \lvert x - y\lvert\lvert + \lvert \lvert y - w\lvert\lvert$ (Triangle inequality for norms on metric spaces), we have $\lvert\lvert x - w^*\lvert\lvert \le \text{dist}(y, \Omega)$, where $w^* = \arg\min_{w \in \Omega} \lvert\lvert y - w\lvert\lvert$. But this implies that $\text{dist}(x, \Omega) = \min_{w \in \Omega} \lvert\lvert x-w\lvert\lvert\le \text{dist}(y, \Omega)$, which is a contradiction. Thus, $\lvert \text{dist}(x, \Omega)-\text{dist}(y, \Omega) \lvert \le \lvert\lvert x-y\lvert\lvert$, and hence $\text{dist}(\cdot, \Omega)$ is 1-Lipschitz.
+\subsection{b}
+If $\Omega$ is not convex, it is easy to construct a counterexample for dist's convexity. Consider $\Omega=\{(-1,0),(1,0)\}$, $x=(-1,0), y=(1,0)$, $\lambda=\frac{1}{2}$. Then, $\text{dist}(x, \Omega)=\text{dist}(y, \Omega)=0$, but $\text{dist}(\lambda x + (1-\lambda)y, \Omega) = \text{dist}((0,0), \Omega) = 1>\lambda \text{dist}(x, \Omega) + (1-\lambda) \text{dist}(y, \Omega) = 0$. Thus, dist is not convex when $\Omega$ is not convex.\\
+When $\Omega$ is convex, for any $\lambda, x, y$, consider $\lambda w_x^* + (1-\lambda) w_y^*$, where $w_x^* = \arg\min_{w \in \Omega} \lvert\lvert x - w\lvert\lvert$ and $w_y^* = \arg\min_{w \in \Omega} \lvert\lvert y - w\lvert\lvert$. By convexity of $\Omega$, $\lambda w_x^* + (1-\lambda) w_y^* \in \Omega$. 
+\begin{align*}
+    \lvert\lvert (\lambda x + (1-\lambda) y) - (\lambda w_x^* + (1-\lambda) w_y^*)\lvert\lvert &= \lvert\lvert \lambda (x-w_x^2) + (1-\lambda) (y-w_y^2)\lvert\lvert\\
+    &\le \lvert\lvert \lambda (x-w_x^2)\lvert\lvert + \lvert\lvert (1-\lambda) (y-w_y^2)\lvert\lvert (\text{triangle inequality for a norm})\\
+    &=\lambda\text{dist}(x,\Omega)+(1-\lambda)\text{dist}(y, \Omega)
+\end{align*}
+Thus, $\text{dist}(\lambda x + (1-\lambda) y, \Omega)=\min_{w\in \Omega} \lvert\lvert (\lambda x + (1-\lambda) y) - w\lvert\lvert \le \lvert\lvert (\lambda x + (1-\lambda) y) - (\lambda w_x^* + (1-\lambda) w_y^*)\lvert\lvert \le \lambda\text{dist}(x,\Omega)+(1-\lambda)\text{dist}(y, \Omega)$, thus proving that $\text{dist}(.,\Omega)$ is convex if $\Omega$ is convex.

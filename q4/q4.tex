@@ -1,0 +1,63 @@
+\section{Question 4}
+To solve this problem, I had to refer to \cite{balakrishnan2023lec4}, which did not go far enough to help prove the claim. It suggested Lemma 3.11 in \cite{bubeck2014convex}, which sketches a proof of a claim I further use to prove the question.\\
+First, we prove the claim that if f is m-strongly convex and M-smooth, $f-\frac{m}{2}\lvert\lvert \cdot \rvert\lvert^2$ is convex and (M-m)-smooth. To prove convexity, 
+\begin{align*}
+    f(\lambda x + (1-\lambda) y) - \frac{m}{2} \lvert\lvert \lambda x + (1-\lambda) y \rvert\lvert^2 &\le \lambda f(x) + (1-\lambda) f(y) + m(\lambda)(1-\lambda) \langle x, y\rangle - \frac{m}{2} \lvert\lvert \lambda x + (1-\lambda) y \rvert\lvert^2\\
+    &= \lambda f(x) + (1-\lambda) f(y) - \frac{m}{2}\lambda^2 \lvert\lvert x \rvert\lvert^2 - \frac{m}{2}(1-\lambda)^2 \lvert\lvert y \rvert\lvert^2 \\
+    &= \lambda (f(x) - \frac{m}{2} \lvert\lvert x \rvert\lvert^2) + (1-\lambda)(f(y) - \frac{m}{2} \lvert\lvert y \rvert\lvert^2)
+\end{align*}
+To prove M-m smoothness, we prove that $f-\frac{m}{2}\lvert\lvert \cdot \rvert\lvert^2$ satisfies the condition $g(x)-g(y)-\langle \nabla g(y), x-y\rangle \le \frac{\beta}{2}\lvert\lvert x-y\lvert\lvert^2$ for $\beta=M-m$.
+\begin{align*}
+    f(x)-\frac{m}{2}\lvert\lvert x \rvert\lvert^2 - f(y) + \frac{m}{2}\lvert\lvert y \rvert\lvert^2 - \langle \nabla f(y), x-y\rangle + m \langle x, y\rangle - m \lvert\lvert y \rvert\lvert^2 &= f(x) - f(y) - \langle \nabla f(y), x-y\rangle - \frac{m}{2}(\lvert\lvert x-y \rvert\lvert^2)\\
+    \le M \frac{\lvert\lvert x-y \rvert\lvert^2}{2} - m \frac{\lvert\lvert x-y \rvert\lvert^2}{2}
+\end{align*}
+where the last line follows from M-smoothness of f.\\
+I now proceed to prove the Baillon-Haddad inequality, based on the ideas in \cite{baillonhaddad2025}. Define the Bregman divergence $D_f(x, y)=f(x)-f(y)-\langle\nabla f(y), x-y\rangle$. For a convex function, $D_f(x,y)\ge0$. For an M-smooth function, $D_f(x,y)\le \frac{M}{2}\lvert\lvert x-y\lvert\lvert^2$ (both of these claims have been mentioned in the slides, so I will skip proving them).
+\begin{align*}
+    D_f(z,x)&=D_f(z,y)-D_f(x,y)+\langle \nabla f(x)-\nabla f(y), x-z\rangle\\
+    &\le \frac{M}{2} \lvert\lvert z-x \rvert\lvert^2
+\end{align*}
+Set $z=x-\frac{1}{M}(\nabla f(x)-\nabla f(y))$, and rearranging, we get
+\begin{align*}
+    D_f(x, y) &\ge D_f(z, t) + \langle x-z, \nabla f(x) - \nabla f(y)\rangle - \frac{M}{2} \lvert\lvert z-x \rvert\lvert^2\\
+    &\ge \langle x-z, \nabla f(x) - \nabla f(y)\rangle - \frac{M}{2} \lvert\lvert z-x \rvert\lvert^2\\
+    &= \langle  x-z, M (x-z)\rangle - \frac{M}{2} \lvert\lvert z-x \rvert\lvert^2\\
+    &= \frac{M}{2} \lvert\lvert x-z \rvert\lvert^2\\
+    &= \frac{1}{2M} \lvert\lvert \nabla f(x) - \nabla f(y) \rvert\lvert^2
+\end{align*}
+Similarly, we have $D_f(y,x)\ge \frac{1}{2M} \lvert\lvert \nabla f(x) - \nabla f(y) \rvert\lvert^2$. Adding these two inequalities, we get $\langle x-y, \nabla f(x) - \nabla f(y)\rangle \ge \frac{1}{M} \lvert\lvert \nabla f(x) - \nabla f(y) \rvert\lvert^2$, as required.\\
+Now, applying the Baillon-Haddad inequality to $f - \frac{m}{2}\lvert\lvert \cdot \lvert\lvert^2$, we have
+\begin{align*}
+    \langle \nabla f(x) - \nabla f(y) - m(x-y), x-y\rangle &\ge \frac{1}{M-m} \lvert\lvert \nabla f(x) - \nabla f(y) - m(x-y)\lvert\lvert^2
+\end{align*}
+\begin{align*}
+    \langle \nabla f(x) - \nabla f(y), x-y\rangle &\ge m\lvert\lvert x-y\lvert\lvert^2 + \frac{1}{M-m} \lvert\lvert \nabla f(x) - \nabla f(y)\lvert\lvert^2 +  \frac{m^2}{M-m}\lvert\lvert x-y\lvert\lvert^2 - \frac{2}{M-m} \langle \nabla f(x) - \nabla f(y), x-y\rangle
+\end{align*}
+\begin{align*}
+    \frac{M+m}{M-m}\langle \nabla f(x) - \nabla f(y), x-y\rangle &\ge \frac{Mm}{M-m}\lvert\lvert x-y\lvert\lvert^2 + \frac{1}{M-m} \lvert\lvert \nabla f(x) - \nabla f(y)\lvert\lvert^2
+\end{align*}
+\begin{align*}
+    \langle \nabla f(x) - \nabla f(y), x-y\rangle &\ge \frac{Mm}{M+m}\lvert\lvert x-y\lvert\lvert^2 + \frac{1}{M+m} \lvert\lvert \nabla f(x) - \nabla f(y)\lvert\lvert^2
+\end{align*}
+Now, we proceed to the question. 
+\begin{align*}
+ \lvert\lvert (x-y) - \alpha(\nabla f(x) - \nabla f(y))\lvert\lvert^2 &= \lvert\lvert x-y \lvert\lvert^2+\alpha^2 \lvert\lvert \nabla f(x)- \nabla f(y) \lvert\lvert^2 - 2\alpha \langle x-y, \nabla f(x)- \nabla f(y) \rangle   \\
+ &\le \lvert\lvert x-y \lvert\lvert^2+\alpha^2 \lvert\lvert \nabla f(x)- \nabla f(y) \lvert\lvert^2 - 2\alpha(\frac{Mm}{M+m}\lvert\lvert x-y\lvert\lvert^2 + \frac{1}{M+m} \lvert\lvert \nabla f(x) - \nabla f(y)\lvert\lvert^2)\\
+ &= \lvert\lvert x-y \lvert\lvert^2+\alpha^2 \lvert\lvert \nabla f(x)- \nabla f(y) \lvert\lvert^2 - \frac{4Mm}{(M+m)^2}\lvert\lvert x-y\lvert\lvert^2 - \frac{4}{(M+m)^2} \lvert\lvert \nabla f(x) - \nabla f(y)\lvert\lvert^2\\
+    &= \lvert\lvert x-y \lvert\lvert^2\left(1 - \frac{4Mm}{(M+m)^2}\right)+\left(\frac{4}{(M+m)^2} - \frac{4}{(M+m)^2}\right) \lvert\lvert \nabla f(x)- \nabla f(y) \lvert\lvert^2
+\end{align*}
+Thus,
+\begin{align*}
+    \lvert\lvert S(x) - S(y)\lvert\lvert &\le \lvert\lvert x-y \lvert\lvert \sqrt{1 - \frac{4Mm}{(M+m)^2}}\\
+    &= \lvert\lvert x-y \lvert\lvert \frac{M-m}{M+m}
+\end{align*}
+% First, use $\lvert\lvert \nabla f(x)- \nabla f(y)\lvert\lvert \le M \lvert\lvert x- y\lvert\lvert$ (from M-smooth), and then use the Baillon-Haddad Inequality (co-coercivity), to get $- 2\alpha \langle x-y, \nabla f(x)- \nabla f(y) \rangle \le -\frac{2\alpha}{M} \lvert\lvert \nabla f(x)- \nabla f(y) \lvert\lvert^2$.\\
+% $(\alpha^2 - \frac{2\alpha}{M}) = $\\
+% Overall, we have $\lvert\lvert (x-y) - \alpha(\nabla f(x) - \nabla f(y))\lvert\lvert^2 \le \lvert\lvert x-y \lvert\lvert^2 (1 + \alpha^2 M^2 - 2\alpha M) = \lvert\lvert x-y \lvert\lvert^2 (\alpha M - 1)^2$. Thus, $\lvert\lvert S(x) - S(y)\lvert\lvert \le \lvert\lvert x-y \lvert\lvert (\frac{2M}{m+M}-1) = \lvert\lvert x-y \lvert\lvert (\frac{M-m}{M+m})$, as required.\\
+At $x^*$, $\nabla f(x^*)=0$, thus, $S(x^*)=x^*$, thus $\lvert\lvert S(x) - x^*\lvert\lvert \le \lvert\lvert x-x^* \lvert\lvert (\frac{M-m}{M+m})$. Noticing that $x^k=S(x^{k-1})$ if $k\ne0$ in gradient descent with this value of $\alpha$, 
+\begin{align*}
+ \lvert\lvert x^k - x^*\lvert\lvert &\le \lvert\lvert x^{k-1}-x^* \lvert\lvert \left(\frac{M-m}{M+m}\right)^1\\
+ &\le \lvert\lvert x^{k-2}-x^* \lvert\lvert \left(\frac{M-m}{M+m}\right)^2\\
+ & ...\\
+    &\le \lvert\lvert x^{0}-x^* \lvert\lvert \left(\frac{M-m}{M+m}\right)^k
+\end{align*}

@@ -1,0 +1,24 @@
+\section{Question 1}
+    \subsection{a}
+    At every coordinate i, we will show that $E_\xi[G(x;\xi)e_\xi]=\left[\nabla f (x) \right] e_\xi$, that is, that the expectation of every coordinate of $G$ is that coordinate of $\nabla f$. Since G only has a non-zero value at a coordinate $i$ when $\xi=i$, which happens with $P(\xi=i)=\frac{1}{d}$, $E_\xi[G(x;\xi)e_\xi]=P(\xi=i)d\left[\pdv{f(x)}{x_\xi} \right]e_\xi = \left[\pdv{f(x)}{x_\xi} \right]e_\xi = \left[\nabla f (x) \right]e_\xi$. 
+
+    \subsection{b}
+    % \begin{align*}
+    %     (\pdv{f(x)}{x_\xi})^2&=(\lim_{h\to 0^+}\frac{f(x+he_\xi)-f(x)}{h})^2\\
+    %         &\le (\lim_{h\to 0^+} \frac{L\lvert\lvert he_\xi\lvert\lvert}{h})^2 \qquad(\text{f is L-Lipschitz})\\
+    %         &= L^2 \qquad(\text{since }\lvert\lvert e_\xi\lvert\lvert=1)\\
+    % \end{align*}
+    I will first show $\lvert\lvert \nabla f(x) \lvert\lvert_2 \le L$. Consider $\langle\nabla f(x), u\rangle = \lim_{a\to 0^+} \frac{f(x+au)-f(x)}{a}$
+    \begin{align*}
+        \langle\nabla f(x), u\rangle &= \lim_{a\to 0^+} \frac{f(x+au)-f(x)}{a}\\
+        &\le \lim_{a\to 0^+} \frac{\lvert f(x+au)-f(x)\lvert}{a}\\
+        &\le \lim_{a\to 0^+} \frac{L\lvert\lvert au\lvert\lvert}{a} \qquad(\text{f is L-Lipschitz})\\
+        &= L \qquad(\text{since }\lvert\lvert u\lvert\lvert=1)
+    \end{align*}
+    When $u=\frac{\nabla f(x)}{\lvert\lvert \nabla f(x) \lvert\lvert}$, we have $\langle\nabla f(x), u\rangle = \lvert\lvert \nabla f(x) \lvert\lvert$, thus, $\lvert\lvert \nabla f(x) \lvert\lvert \le L$. Now, we observe\\
+    \begin{align*}
+     E_\xi[\lvert\lvert G(x;\xi)\lvert\lvert^2]&=\sum_{i=1}^d P(i=\xi) d^2 (\pdv{f(x)}{x_i})^2\\
+     &=\sum_{i=1}^d \frac{1}{d} d^2 (\pdv{f(x)}{x_i})^2\\   
+     &= d \sum_{i=1}^d (\pdv{f(x)}{x_i})^2 = d \lvert\lvert \nabla f(x)\lvert\lvert^2\\
+     &\le d L^2 \qquad(\text{since $\lvert\lvert \nabla f(x) \lvert\lvert \le L$})
+    \end{align*}
